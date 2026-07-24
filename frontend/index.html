@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>VitalSense — AI Wearable Health Insights</title>
+<link rel="stylesheet" href="style.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">
+      <span class="pulse-dot"></span>
+      <h1>VitalSense</h1>
+    </div>
+    <p class="tagline">AI-Powered Wearable Health Insights</p>
+  </header>
+
+  <main class="container">
+    <section class="upload-card">
+      <h2>Load Your Health Data</h2>
+      <p class="muted">Upload a CSV exported from your wearable, or try the sample dataset.</p>
+      <div class="upload-controls">
+        <label class="file-btn">
+          Choose CSV File
+          <input type="file" id="fileInput" accept=".csv" hidden />
+        </label>
+        <button id="sampleBtn" class="secondary-btn">Use Sample Data</button>
+        <button id="analyzeBtn" class="primary-btn" disabled>Analyze</button>
+      </div>
+      <p id="fileName" class="muted small"></p>
+    </section>
+
+    <section id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <p>Analyzing your health data...</p>
+    </section>
+
+    <section id="results" class="results hidden">
+      <div class="stat-grid" id="statGrid"></div>
+
+      <div class="flags" id="flags"></div>
+
+      <div class="narrative-card">
+        <h2>Your Personalized Insight</h2>
+        <p id="narrativeText"></p>
+      </div>
+
+      <div class="charts-grid">
+        <div class="chart-card"><canvas id="hrChart"></canvas></div>
+        <div class="chart-card"><canvas id="stepsChart"></canvas></div>
+        <div class="chart-card"><canvas id="sleepChart"></canvas></div>
+        <div class="chart-card"><canvas id="calChart"></canvas></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Mini Project — Generative AI for Biomedical Engineering | VitalSense Prototype</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
